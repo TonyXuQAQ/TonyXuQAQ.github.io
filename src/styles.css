@@ -525,6 +525,12 @@ video {
   padding-top: 2px;
 }
 
+/* Extend the tint into the gutter without changing row height or alignment. */
+.publication--lead-author {
+  background-color: #f3f4f5;
+  box-shadow: 12px 0 0 #f3f4f5, -12px 0 0 #f3f4f5;
+}
+
 .paper-preview {
   position: relative;
   align-self: start;
