@@ -1,6 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
 import { resolveUrl } from "../lib/asset";
-import { authorName, isLeadAuthor } from "../lib/publication";
 import type {
   Publication,
   PublicationMedia,
@@ -141,7 +140,7 @@ function AuthorList({ authors, highlightedAuthor }: { authors: string[]; highlig
     <p className="paper-authors">
       {authors.map((author, index) => (
         <Fragment key={`${author}-${index}`}>
-          {authorName(author) === highlightedAuthor ? (
+          {author.replace(/[\s*†‡]+$/u, "") === highlightedAuthor ? (
             <strong>{author}</strong>
           ) : (
             author
@@ -161,9 +160,7 @@ function PublicationEntry({
   highlightedAuthor: string;
 }) {
   return (
-    <article
-      className={`publication${isLeadAuthor(publication, highlightedAuthor) ? " publication--lead-author" : ""}`}
-    >
+    <article className="publication">
       <div className="paper-preview">
         <div
           className={`paper-media-frame${publication.media?.crop ? " paper-media-frame--crop" : ""}`}
